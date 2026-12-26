@@ -4,24 +4,67 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Jardim de Bambom — 10 Níveis</title>
+
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Bambom">
+    <link rel="icon" type="image/jpeg" href="iconjames.jpg">
+    <link rel="apple-touch-icon" href="iconjames.jpg">
+
     <style>
         * {
             box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
+            font-family: "Comic Sans MS", "Comic Sans", cursive, sans-serif;
         }
-        body {
+        html, body {
             background-color: #ffffff;
             color: #ffffff;
-            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        body {
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            margin: 0;
             padding: 12px;
-            min-height: 100vh;
-            overflow-x: hidden;
             position: relative;
+        }
+        button {
+            font-family: "Comic Sans MS", "Comic Sans", cursive, sans-serif;
+        }
+
+        /* TELA DE ABERTURA (SPLASH) TODA BRANCA */
+        #splashScreen {
+            position: fixed;
+            inset: 0;
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.45s ease, visibility 0.45s ease;
+        }
+        #splashScreen.oculta {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        #splashScreen img {
+            width: 220px;
+            height: 220px;
+            max-width: 70vw;
+            max-height: 55vh;
+            object-fit: contain;
+            background-color: #ffffff;
         }
 
         /* Cenário de fundo fixo: metade superior branca, parte inferior e laterais com chão verde emborrachado, caminho azul, árvores sem folhas e casa na árvore */
@@ -88,7 +131,6 @@
             box-shadow: 0 18px 42px rgba(0, 0, 0, 0.28);
             background: #ffffff;
         }
-        /* Faixa branca no topo para a logo logojamesgame.png */
         .menu-logo-area {
             background: #ffffff;
             padding: 20px 20px 10px 20px;
@@ -104,7 +146,6 @@
             display: block;
             object-fit: contain;
         }
-        /* Parte inferior do card em harmonia com o chão verde e caminho azul */
         .menu-body {
             background: linear-gradient(180deg, #ffffff 0%, #eafaf1 16%, #27ae60 16%, #1e8449 78%, #2e59d9 100%);
             padding: 28px 26px 24px 26px;
@@ -359,7 +400,6 @@
             margin: 0 auto;
         }
 
-        /* Botão 3 barrinhas (≡) no canto superior direito no modo celular */
         #btnHamburguer {
             display: none;
             position: fixed;
@@ -383,7 +423,6 @@
             justify-content: center;
         }
 
-        /* Controles na tela do celular: Esquerda (Poder/Pause) | Direita (Setas) */
         #controlesMobile {
             display: none;
             position: fixed;
@@ -447,7 +486,7 @@
             color: #062226;
         }
 
-        /* MODAL DO MENU HAMBÚRGUER (CELULAR) E MODAL DOWNLOAD */
+        /* MODAIS */
         .modal-overlay {
             display: none;
             position: fixed;
@@ -461,30 +500,56 @@
         .modal-box {
             background: #10322c;
             border: 3px solid #5efce8;
-            border-radius: 16px;
-            padding: 20px;
-            max-width: 340px;
+            border-radius: 18px;
+            padding: 22px;
+            max-width: 360px;
             width: 100%;
-            box-shadow: 0 0 28px rgba(94, 252, 232, 0.3);
+            box-shadow: 0 0 28px rgba(94, 252, 232, 0.35);
+            text-align: left;
         }
         .modal-box h3 {
             color: #5efce8;
             margin: 0 0 12px 0;
             text-align: center;
+            font-size: 20px;
         }
         .modal-box p {
-            font-size: 13px;
+            font-size: 14px;
             color: #d6efe9;
             line-height: 1.5;
             margin: 6px 0;
         }
+        .ios-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(94, 252, 232, 0.3);
+            border-radius: 12px;
+            padding: 10px;
+            margin: 8px 0;
+            font-size: 13px;
+            color: #eefcf9;
+        }
+        .ios-num {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #5efce8;
+            color: #062226;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
         .btn-fechar-modal {
             width: 100%;
-            margin-top: 12px;
-            padding: 10px;
-            font-size: 14px;
+            margin-top: 14px;
+            padding: 11px;
+            font-size: 15px;
             font-weight: bold;
-            border-radius: 8px;
+            border-radius: 10px;
             border: 2px solid #00ff88;
             background: #00ff88;
             color: #062614;
@@ -494,11 +559,15 @@
 </head>
 <body>
 
+    <!-- TELA DE ABERTURA BRANCA (SPLASH) -->
+    <div id="splashScreen" aria-label="Abrindo Jardim de Bambom">
+        <img src="iconjames.jpg" alt="Ícone Jardim de Bambom">
+    </div>
+
     <!-- CENÁRIO DE FUNDO: metade superior branca, parte inferior e laterais com chão verde emborrachado, caminho azul, árvores sem folhas e casa na árvore -->
     <div class="cenario-fundo" aria-hidden="true">
         <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
             <defs>
-                <!-- Textura pontilhada sutil de piso emborrachado de creche -->
                 <pattern id="borrachaGrama" width="18" height="18" patternUnits="userSpaceOnUse">
                     <rect width="18" height="18" fill="#2ecc71"/>
                     <circle cx="4" cy="5" r="1.3" fill="#27ae60" opacity="0.7"/>
@@ -511,30 +580,27 @@
             <!-- Metade superior branca -->
             <rect x="0" y="0" width="1440" height="510" fill="#ffffff"/>
 
-            <!-- Chão verde emborrachado simulando grama (metade inferior) -->
+            <!-- Chão verde emborrachado simulando grama -->
             <rect x="0" y="490" width="1440" height="410" fill="url(#borrachaGrama)"/>
-            <!-- Borda suave de rodapé entre o branco e a grama -->
             <rect x="0" y="486" width="1440" height="12" fill="#27ae60"/>
 
-            <!-- Caminho estreito azul atravessando o chão -->
+            <!-- Caminho estreito azul -->
             <path d="M 0 650 Q 340 620, 700 660 T 1440 635 L 1440 725 Q 1080 755, 700 740 T 0 720 Z" fill="#2980b9"/>
             <path d="M 0 655 Q 340 625, 700 665 T 1440 640 L 1440 715 Q 1080 745, 700 730 T 0 710 Z" fill="#3b5bdb" opacity="0.85"/>
 
             <!-- Árvore sem folhas — lateral esquerda -->
             <g fill="#5c3a21">
                 <path d="M 105 565 Q 120 490 128 380 Q 130 330 122 270 L 152 270 Q 158 340 165 400 Q 178 495 198 565 Z"/>
-                <!-- Galhos -->
                 <path d="M 132 370 Q 80 340 42 285 L 55 278 Q 95 322 138 348 Z"/>
                 <path d="M 92 325 Q 60 285 52 238 L 62 238 Q 72 280 102 315 Z"/>
                 <path d="M 150 350 Q 210 315 245 255 L 234 248 Q 198 302 146 330 Z"/>
                 <path d="M 130 295 Q 102 250 108 195 L 118 197 Q 116 245 140 285 Z"/>
                 <path d="M 148 292 Q 178 242 188 188 L 178 185 Q 168 235 140 280 Z"/>
-                <!-- Raízes -->
                 <path d="M 110 560 Q 85 572 68 578 L 76 584 Q 102 578 128 566 Z"/>
                 <path d="M 192 560 Q 216 572 235 580 L 226 586 Q 202 578 175 566 Z"/>
             </g>
 
-            <!-- Segunda árvore menor sem folhas — canto esquerdo baixo -->
+            <!-- Segunda árvore menor sem folhas -->
             <g fill="#4a2e1a" opacity="0.9">
                 <path d="M 285 530 Q 294 460 302 390 L 318 390 Q 324 460 334 530 Z"/>
                 <path d="M 304 425 Q 270 398 255 362 L 263 358 Q 278 390 308 412 Z"/>
@@ -543,12 +609,10 @@
 
             <!-- Casa de madeira tipo casa na árvore — lateral direita -->
             <g>
-                <!-- Pilares de madeira -->
                 <rect x="1115" y="420" width="20" height="175" fill="#5c3a21"/>
                 <rect x="1315" y="420" width="20" height="175" fill="#5c3a21"/>
                 <rect x="1215" y="445" width="16" height="145" fill="#4a2e1a"/>
 
-                <!-- Escada de madeira -->
                 <g stroke="#6b4423" stroke-width="6">
                     <line x1="1080" y1="590" x2="1135" y2="440"/>
                     <line x1="1115" y1="590" x2="1170" y2="440"/>
@@ -560,14 +624,10 @@
                     <line x1="1122" y1="470" x2="1157" y2="470"/>
                 </g>
 
-                <!-- Escorregador verde saindo da casa -->
                 <path d="M 1110 442 Q 1045 480 1018 578 L 1052 578 Q 1074 495 1126 456 Z" fill="#1e8449" stroke="#145a32" stroke-width="3"/>
 
-                <!-- Plataforma da casa na árvore -->
                 <rect x="1095" y="425" width="260" height="18" rx="4" fill="#8d5c32" stroke="#4a2e1a" stroke-width="2"/>
-                <!-- Corpo da casinha de madeira -->
                 <rect x="1120" y="305" width="210" height="120" fill="#7c4f2b" stroke="#4a2e1a" stroke-width="3"/>
-                <!-- Tábuas verticais -->
                 <g stroke="#5c3a21" stroke-width="2">
                     <line x1="1155" y1="305" x2="1155" y2="425"/>
                     <line x1="1190" y1="305" x2="1190" y2="425"/>
@@ -575,15 +635,13 @@
                     <line x1="1260" y1="305" x2="1260" y2="425"/>
                     <line x1="1295" y1="305" x2="1295" y2="425"/>
                 </g>
-                <!-- Janela e porta -->
                 <rect x="1148" y="340" width="44" height="44" rx="4" fill="#2c3e50" stroke="#4a2e1a" stroke-width="3"/>
                 <rect x="1228" y="342" width="46" height="83" rx="3" fill="#4a2e1a"/>
                 <circle cx="1264" cy="386" r="3.5" fill="#ffd700"/>
-                <!-- Telhado de madeira -->
                 <polygon points="1098,312 1225,222 1352,312" fill="#5c3a21" stroke="#3b2314" stroke-width="4"/>
             </g>
 
-            <!-- Árvore sem folhas atrás da direita -->
+            <!-- Árvore sem folhas — direita -->
             <g fill="#4a2e1a" opacity="0.88">
                 <path d="M 1365 555 Q 1378 465 1384 345 L 1405 345 Q 1410 465 1425 555 Z"/>
                 <path d="M 1386 380 Q 1345 340 1320 290 L 1330 285 Q 1356 330 1392 365 Z"/>
@@ -619,15 +677,13 @@
                 </div>
 
                 <div class="grupo-download">
-                    <button class="btn-download" type="button" onclick="abrirDownload('android')">
-                        <!-- Ícone oficial do Android -->
+                    <button class="btn-download" type="button" onclick="instalarAndroid()">
                         <svg class="icone-svg" viewBox="0 0 24 24" fill="#3DDC84" aria-hidden="true">
                             <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.463 11.463 0 0 0-8.94 0L5.65 5.67c-.19-.29-.55-.38-.84-.22-.3.16-.42.54-.26.85l1.84 3.18C4.83 10.67 3.74 12.66 3.56 15h16.88c-.18-2.34-1.27-4.33-2.84-5.52zM8.5 13a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm7 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/>
                         </svg>
                         <span>Android</span>
                     </button>
-                    <button class="btn-download" type="button" onclick="abrirDownload('ios')">
-                        <!-- Ícone oficial da Apple / iOS -->
+                    <button class="btn-download" type="button" onclick="abrirModalIOS()">
                         <svg class="icone-svg" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">
                             <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/>
                         </svg>
@@ -638,12 +694,36 @@
         </div>
     </div>
 
-    <!-- MODAL DOWNLOAD ANDROID / iOS -->
-    <div id="modalDownload" class="modal-overlay">
+    <!-- MODAL DE INSTRUÇÕES ESTILIZADO PARA iOS -->
+    <div id="modalIOS" class="modal-overlay">
         <div class="modal-box">
-            <h3 id="tituloDownload">Download</h3>
-            <p id="textoDownload"></p>
-            <button class="btn-fechar-modal" type="button" onclick="fecharDownload()">Entendi</button>
+            <h3>Instalar no iPhone / iPad</h3>
+            <div class="ios-step">
+                <div class="ios-num">1</div>
+                <div>Abra o <strong>Jardim de Bambom</strong> no navegador <strong>Safari</strong>.</div>
+            </div>
+            <div class="ios-step">
+                <div class="ios-num">2</div>
+                <div>Toque no botão <strong>Compartilhar</strong> (o quadrado com a seta para cima) na barra do Safari.</div>
+            </div>
+            <div class="ios-step">
+                <div class="ios-num">3</div>
+                <div>Role para baixo e toque em <strong>Adicionar à Tela de Início</strong>.</div>
+            </div>
+            <div class="ios-step">
+                <div class="ios-num">4</div>
+                <div>Toque em <strong>Adicionar</strong> no canto superior direito. Pronto! O ícone aparecerá na sua tela!</div>
+            </div>
+            <button class="btn-fechar-modal" type="button" onclick="fecharModalIOS()">Entendi!</button>
+        </div>
+    </div>
+
+    <!-- MODAL DE AVISO ANDROID (caso o navegador não abra o prompt automático) -->
+    <div id="modalAndroid" class="modal-overlay">
+        <div class="modal-box">
+            <h3>Instalar no Android</h3>
+            <p>Se a instalação automática não abriu, toque nos <strong>3 pontinhos (⋮)</strong> no canto superior direito do Google Chrome e escolha <strong>Instalar aplicativo</strong> ou <strong>Adicionar à tela inicial</strong>.</p>
+            <button class="btn-fechar-modal" type="button" onclick="fecharModalAndroid()">Entendi!</button>
         </div>
     </div>
 
@@ -742,6 +822,52 @@
     </div>
 
     <script>
+        /* REGISTRO DO SERVICE WORKER (PWA) */
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", function () {
+                navigator.serviceWorker.register("sw.js").catch(function () {});
+            });
+        }
+
+        /* TELA DE ABERTURA BRANCA -> ENTRA NA TELA INICIAL */
+        window.addEventListener("load", function () {
+            setTimeout(function () {
+                var splash = document.getElementById("splashScreen");
+                if (splash) splash.classList.add("oculta");
+            }, 1500);
+        });
+
+        /* INSTALAÇÃO AUTOMÁTICA NO ANDROID */
+        var promptInstalacao = null;
+        window.addEventListener("beforeinstallprompt", function (e) {
+            e.preventDefault();
+            promptInstalacao = e;
+        });
+
+        function instalarAndroid() {
+            if (promptInstalacao) {
+                promptInstalacao.prompt();
+                promptInstalacao.userChoice.then(function () {
+                    promptInstalacao = null;
+                });
+            } else {
+                document.getElementById("modalAndroid").style.display = "flex";
+            }
+        }
+
+        function fecharModalAndroid() {
+            document.getElementById("modalAndroid").style.display = "none";
+        }
+
+        function abrirModalIOS() {
+            document.getElementById("modalIOS").style.display = "flex";
+        }
+
+        function fecharModalIOS() {
+            document.getElementById("modalIOS").style.display = "none";
+        }
+
+        /* JOGO */
         window.onerror = function (msg) {
             var box = document.getElementById("erroBox");
             if (box) {
@@ -755,7 +881,6 @@
 
         var menuInicial = document.getElementById("menuInicial");
         var telaJogo = document.getElementById("telaJogo");
-        var modalDownload = document.getElementById("modalDownload");
         var modalMenuCelular = document.getElementById("modalMenuCelular");
 
         var nivelTxt = document.getElementById("nivelTxt");
@@ -787,23 +912,6 @@
                 iniciarNivel(1);
             }
             canvas.focus();
-        }
-
-        function abrirDownload(plataforma) {
-            var titulo = document.getElementById("tituloDownload");
-            var texto = document.getElementById("textoDownload");
-            if (plataforma === "android") {
-                titulo.innerText = "Instalar no Android";
-                texto.innerText = "Abra este jogo no Google Chrome do seu Android, toque nos 3 pontinhos no canto superior direito e escolha 'Adicionar à tela inicial' para jogar como aplicativo.";
-            } else {
-                titulo.innerText = "Instalar no iOS (iPhone/iPad)";
-                texto.innerText = "Abra este jogo no Safari, toque no botão Compartilhar (quadrado com seta para cima) e escolha 'Adicionar à Tela de Início'.";
-            }
-            modalDownload.style.display = "flex";
-        }
-
-        function fecharDownload() {
-            modalDownload.style.display = "none";
         }
 
         function abrirMenuCelular() {
@@ -855,7 +963,6 @@
             teclas[e.code || ""] = false;
         });
 
-        // Controles de toque (celular)
         var botoesTouch = document.querySelectorAll(".btn-touch");
         for (var b = 0; b < botoesTouch.length; b++) {
             (function (btn) {
@@ -1275,7 +1382,7 @@
             ctx.fill();
 
             ctx.fillStyle = "#ffffff";
-            ctx.font = "bold 10px Arial";
+            ctx.font = "bold 10px 'Comic Sans MS', 'Comic Sans', cursive, sans-serif";
             ctx.textAlign = "center";
             ctx.fillText(m.nome, x + t / 2, y - 10);
             ctx.textAlign = "left";
@@ -1284,7 +1391,6 @@
         function desenhar() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-            // Chão temático sutil (verde emborrachado com caminho azul)
             var gradChao = ctx.createLinearGradient(0, 0, 0, canvas.height);
             gradChao.addColorStop(0, "#123430");
             gradChao.addColorStop(0.5, "#154233");
@@ -1295,7 +1401,6 @@
             ctx.fillStyle = "rgba(59, 91, 219, 0.25)";
             ctx.fillRect(0, canvas.height * 0.62, canvas.width, 46);
 
-            // Grade leve
             ctx.strokeStyle = "rgba(255,255,255,0.05)";
             ctx.lineWidth = 1;
             for (var x = 0; x < canvas.width; x += 40) {
@@ -1305,7 +1410,6 @@
                 ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
             }
 
-            // Paredes
             ctx.fillStyle = "#1c4a42";
             ctx.strokeStyle = "#5efce8";
             ctx.lineWidth = 2;
@@ -1315,16 +1419,14 @@
                 ctx.strokeRect(par.x, par.y, par.w, par.h);
             }
 
-            // Porta
             ctx.fillStyle = porta.aberta ? "#00ff88" : "#57606f";
             ctx.fillRect(porta.x, porta.y, porta.w, porta.h);
             ctx.fillStyle = "#000";
-            ctx.font = "bold 9px Arial";
+            ctx.font = "bold 9px 'Comic Sans MS', 'Comic Sans', cursive, sans-serif";
             ctx.textAlign = "center";
             ctx.fillText(porta.aberta ? "SAÍDA" : "TRANC", porta.x + porta.w / 2, porta.y + 44);
             ctx.textAlign = "left";
 
-            // Cartões
             for (var c = 0; c < cartoes.length; c++) {
                 var card = cartoes[c];
                 if (!card.pego) {
@@ -1335,7 +1437,6 @@
                 }
             }
 
-            // Ondas do Drone
             for (var o = 0; o < ondas.length; o++) {
                 var od = ondas[o];
                 ctx.beginPath();
@@ -1345,47 +1446,42 @@
                 ctx.stroke();
             }
 
-            // Jogador
             ctx.fillStyle = jogador.cor;
             ctx.fillRect(jogador.x, jogador.y, jogador.tam, jogador.tam);
             ctx.fillStyle = "#fff";
             ctx.fillRect(jogador.x + 5, jogador.y + 6, 5, 5);
             ctx.fillRect(jogador.x + 16, jogador.y + 6, 5, 5);
 
-            // Monstros
             for (var i = 0; i < monstros.length; i++) {
                 desenharMonstro(monstros[i]);
             }
 
-            // Pause
             if (pausado && estadoJogo === "jogando") {
                 ctx.fillStyle = "rgba(0, 0, 0, 0.65)";
                 ctx.fillRect(0, 0, canvas.width, canvas.height);
                 ctx.fillStyle = "#ffd700";
-                ctx.font = "bold 44px Arial";
+                ctx.font = "bold 44px 'Comic Sans MS', 'Comic Sans', cursive, sans-serif";
                 ctx.textAlign = "center";
                 ctx.fillText("PAUSADO", canvas.width / 2, canvas.height / 2 - 10);
                 ctx.fillStyle = "#ffffff";
-                ctx.font = "20px Arial";
+                ctx.font = "20px 'Comic Sans MS', 'Comic Sans', cursive, sans-serif";
                 ctx.fillText(modoAtual === "celular" ? "Toque em PLAY para continuar" : "Aperte P para continuar", canvas.width / 2, canvas.height / 2 + 28);
                 ctx.textAlign = "left";
             }
 
-            // Transição de nível
             if (estadoJogo === "venceuNivel") {
                 ctx.fillStyle = "rgba(0, 0, 0, 0.68)";
                 ctx.fillRect(0, 0, canvas.width, canvas.height);
                 ctx.fillStyle = "#00ff88";
-                ctx.font = "bold 38px Arial";
+                ctx.font = "bold 38px 'Comic Sans MS', 'Comic Sans', cursive, sans-serif";
                 ctx.textAlign = "center";
                 ctx.fillText("NÍVEL " + nivelAtual + " CONCLUÍDO!", canvas.width / 2, canvas.height / 2 - 8);
                 ctx.fillStyle = "#ffffff";
-                ctx.font = "19px Arial";
+                ctx.font = "19px 'Comic Sans MS', 'Comic Sans', cursive, sans-serif";
                 ctx.fillText("Indo para o Nível " + (nivelAtual + 1) + "...", canvas.width / 2, canvas.height / 2 + 28);
                 ctx.textAlign = "left";
             }
 
-            // Tela de Parabéns Final
             if (estadoJogo === "venceuTudo") {
                 ctx.fillStyle = "rgba(0, 0, 0, 0.8)";
                 ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -1397,29 +1493,28 @@
                 }
 
                 ctx.fillStyle = "#ffd700";
-                ctx.font = "bold 48px Arial";
+                ctx.font = "bold 48px 'Comic Sans MS', 'Comic Sans', cursive, sans-serif";
                 ctx.textAlign = "center";
                 ctx.fillText("PARABÉNS!", canvas.width / 2, canvas.height / 2 - 36);
                 ctx.fillStyle = "#00ff88";
-                ctx.font = "bold 24px Arial";
+                ctx.font = "bold 24px 'Comic Sans MS', 'Comic Sans', cursive, sans-serif";
                 ctx.fillText("Você venceu os 10 níveis de Jardim de Bambom!", canvas.width / 2, canvas.height / 2 + 8);
                 ctx.fillStyle = "#ffffff";
-                ctx.font = "18px Arial";
+                ctx.font = "18px 'Comic Sans MS', 'Comic Sans', cursive, sans-serif";
                 ctx.fillText("Dificuldade: " + configDificuldade[dificuldadeAtual].nome, canvas.width / 2, canvas.height / 2 + 42);
                 ctx.fillText("Aperte R para jogar desde o Nível 1!", canvas.width / 2, canvas.height / 2 + 74);
                 ctx.textAlign = "left";
             }
 
-            // Game Over
             if (estadoJogo === "perdeu") {
                 ctx.fillStyle = "rgba(0, 0, 0, 0.75)";
                 ctx.fillRect(0, 0, canvas.width, canvas.height);
                 ctx.fillStyle = "#ff4757";
-                ctx.font = "bold 42px Arial";
+                ctx.font = "bold 42px 'Comic Sans MS', 'Comic Sans', cursive, sans-serif";
                 ctx.textAlign = "center";
                 ctx.fillText("GAME OVER!", canvas.width / 2, canvas.height / 2 - 12);
                 ctx.fillStyle = "#ffffff";
-                ctx.font = "20px Arial";
+                ctx.font = "20px 'Comic Sans MS', 'Comic Sans', cursive, sans-serif";
                 ctx.fillText("Aperte R ou toque em Reiniciar Nível", canvas.width / 2, canvas.height / 2 + 28);
                 ctx.textAlign = "left";
             }
