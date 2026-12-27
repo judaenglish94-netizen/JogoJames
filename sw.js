@@ -1,7 +1,6 @@
-const CACHE_NAME = "jardim-de-bambom-v1";
+const CACHE_NAME = "jardim-de-bambom-v2";
 const ARQUIVOS_CACHE = [
   "./",
-  "./index.html",
   "./manifest.json",
   "./iconjames.jpg",
   "./logojamesgame.png"
@@ -9,30 +8,33 @@ const ARQUIVOS_CACHE = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(ARQUIVOS_CACHE);
-    })
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ARQUIVOS_CACHE))
   );
   self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((chaves) => {
-      return Promise.all(
+    caches.keys().then((chaves) =>
+      Promise.all(
         chaves
           .filter((chave) => chave !== CACHE_NAME)
           .map((chave) => caches.delete(chave))
-      );
-    })
+      )
+    )
   );
   self.clients.claim();
 });
 
 self.addEventListener("fetch", (event) => {
+  if (event.request.mode === "navigate") {
+    event.respondWith(
+      fetch(event.request).catch(() => caches.match("./"))
+    );
+    return;
+  }
+
   event.respondWith(
-    caches.match(event.request).then((resposta) => {
-      return resposta || fetch(event.request);
-    })
+    caches.match(event.request).then((resposta) => resposta || fetch(event.request))
   );
 });
